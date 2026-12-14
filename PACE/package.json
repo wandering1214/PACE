@@ -1,0 +1,94 @@
+{
+  "name": "pace",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "test": "node --test tests/frontend-locale.test.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "desktop:dev:web": "vite --host 127.0.0.1 --port 5173",
+    "desktop:dev": "electron electron/main.cjs --dev",
+    "desktop:build": "vite build",
+    "desktop:start": "electron electron/main.cjs",
+    "pack:win": "npm run desktop:build && set CSC_IDENTITY_AUTO_DISCOVERY=false && electron-builder --win nsis"
+  },
+  "dependencies": {
+    "@mapbox/vector-tile": "^3.0.0",
+    "@maplibre/maplibre-gl-leaflet": "^0.1.4",
+    "@maplibre/vt-pbf": "^4.3.3",
+    "element-plus": "^2.11.2",
+    "leaflet": "^1.9.4",
+    "leaflet.heat": "^0.2.0",
+    "leaflet.pm": "^2.2.0",
+    "maplibre-gl": "^6.20.0",
+    "pbf": "^5.2.1",
+    "pinyin-pro": "^3.29.5",
+    "vue": "^3.5.18",
+    "vue-router": "^4.5.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.1",
+    "electron": "^41.0.4",
+    "electron-builder": "^26.8.1",
+    "less": "^4.4.1",
+    "vite": "^7.0.6",
+    "vite-plugin-vue-devtools": "^8.0.0"
+  },
+  "build": {
+    "appId": "com.iatp.accessibility",
+    "productName": "PACE",
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "extraFiles": [
+      {
+        "from": ".env.example",
+        "to": ".env.example"
+      }
+    ],
+    "extraResources": [
+      {
+        "from": "projects/WebGIS",
+        "to": "backend",
+        "filter": [
+          "**/*.py"
+        ]
+      },
+      {
+        "from": "envs/projects",
+        "to": "python",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "icon": "app-icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

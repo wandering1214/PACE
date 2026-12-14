@@ -1,0 +1,1611 @@
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.app-container {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.app-container.sidebar-collapsed .control-panel {
+  display: none;
+}
+
+.control-panel {
+  flex: 0 0 400px;
+  padding: 24px;
+  background-color: #f5f5f5;
+  overflow-y: auto;
+  border-right: 1px solid #ddd;
+
+  h1 {
+    margin: 0 0 16px;
+    font-size: 22px;
+    line-height: 1.35;
+    color: #1a1a1a;
+    text-align: center;
+  }
+}
+
+.platform-nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 4px;
+  background-color: #e8eaed;
+  border-radius: 8px;
+}
+
+.platform-nav-item {
+  flex: 1;
+  padding: 10px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #5f6368;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  line-height: 1.3;
+}
+
+.platform-nav-item:hover {
+  color: #1a73e8;
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+.platform-nav-item.active {
+  background-color: #fff;
+  color: #1a73e8;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.map-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  overflow: hidden; /* 避免联合活动选点时出现滚动条 */
+  position: relative;
+  min-width: 0; /* flex 子项正确收缩 */
+}
+
+.map-container {
+  flex: 1;
+  background-color: #e9e9e9;
+  border-radius: 8px;
+  margin-top: 10px;
+  box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+  min-height: 500px;
+  width: 100%;
+  position: relative;
+}
+
+.opacity-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 0;
+  padding: 8px;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  font-size: 15px;
+}
+
+.opacity-control label {
+  font-size: 15px;
+  color: #495057;
+  font-weight: 500;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.opacity-control input[type="range"] {
+  flex: 1;
+  min-width: 120px;
+  height: 6px;
+  border-radius: 3px;
+  background: #ddd;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.opacity-control input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #007bff;
+  cursor: pointer;
+}
+
+.opacity-control input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #007bff;
+  cursor: pointer;
+  border: none;
+}
+
+.opacity-value {
+  color: #007bff;
+  font-weight: 600;
+  font-size: 15px;
+  min-width: 40px;
+  text-align: right;
+}
+
+.map-info {
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: #666;
+  font-style: italic;
+}
+
+.hover-info-panel {
+  position: absolute; /* 绝对定位为覆盖层，避免触发布局变化 */
+  top: 54px; /* 标题下方，避免遮挡 */
+  left: 70px; /* 右移避开地图缩放控件 */
+  z-index: 1000;
+  pointer-events: none; /* 不拦截鼠标事件，以免影响地图交互 */
+  padding: 12px;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  border: 1px solid #dee2e6;
+  border-left: 4px solid #007bff;
+}
+
+.hover-info-panel h4 {
+  margin: 0 0 8px 0;
+  color: #2c3e50;
+  font-size: 15px;
+}
+
+.hover-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hover-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+}
+
+.hover-label {
+  font-weight: 500;
+  color: #495057;
+}
+
+.hover-value {
+  color: #007bff;
+  font-weight: 600;
+}
+
+
+.stats-panel {
+  margin-top: 15px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  border: 1px solid #dee2e6;
+}
+
+.stats-panel h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+.activity-stats-section {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #dee2e6;
+}
+
+.activity-stats-section h4 {
+  margin: 0 0 8px 0;
+  font-size: 15px;
+  color: #555;
+}
+
+.activity-stats-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.activity-stat-item {
+  font-size: 15px;
+  color: #444;
+}
+
+.activity-stat-item .act-name {
+  font-weight: 600;
+  text-transform: capitalize;
+  margin-bottom: 2px;
+  display: block;
+  color: #2c3e50;
+}
+
+.act-stats-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.act-stats-row span {
+  color: #666;
+}
+
+h1 {
+  margin-top: 10px;
+  color: #333;
+  font-size: 30px;
+}
+
+h2 {
+  font-size: 18px;
+  color: #444;
+  margin-top: 20px;
+  margin-bottom: 15px;
+}
+
+.feature-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.feature-multiopen {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  color: #555;
+}
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.feature-item {
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background-color: #fff;
+}
+
+.feature-item.params-module {
+  background-color: #e5e7eb;
+}
+
+.feature-header {
+  padding: 10px 12px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #2c3e50;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.feature-header:hover {
+  background-color: #f1f5f9;
+}
+
+.feature-item.active .feature-header {
+  background-color: #e8f0fe;
+  color: #1a73e8;
+  border-bottom: 1px solid #e5e7eb;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+}
+
+.feature-body {
+  padding: 10px;
+  max-height: 65vh;
+  overflow: auto;
+}
+
+.section {
+  margin-bottom: 25px;
+  background-color: white;
+  padding: 15px;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* 仅压缩可达性分析模块内部间距 */
+.feature-item.accessibility-module .feature-body {
+  padding: 8px;
+}
+
+.feature-item.accessibility-module .section {
+  margin-bottom: 10px;
+  padding: 10px 12px;
+}
+
+.feature-item.accessibility-module .section:last-child {
+  margin-bottom: 8px;
+}
+
+.feature-item.accessibility-module h2,
+.feature-item.fairness-module h2,
+.feature-item.trajectory-module h2 {
+  margin-top: 10px;
+  margin-bottom: 8px;
+}
+
+/* 公平性分析、活动出行模拟、当日活动范围：与可达性分析一致的区块与表单间距 */
+.feature-item.fairness-module .feature-body,
+.feature-item.trajectory-module .feature-body,
+.feature-item.daily-range-module .feature-body {
+  padding: 8px;
+}
+
+.feature-item.fairness-module .section,
+.feature-item.trajectory-module .section,
+.feature-item.daily-range-module .section {
+  margin-bottom: 10px;
+  padding: 10px 12px;
+}
+
+.feature-item.fairness-module .section:last-child,
+.feature-item.trajectory-module .section:last-child,
+.feature-item.daily-range-module .section:last-child {
+  margin-bottom: 8px;
+}
+
+.feature-item.fairness-module .sub-section,
+.feature-item.trajectory-module .sub-section,
+.feature-item.daily-range-module .sub-section {
+  margin-bottom: 8px;
+}
+
+.feature-item.fairness-module .sub-section h3,
+.feature-item.trajectory-module .sub-section h3,
+.feature-item.daily-range-module .sub-section h3 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  color: #606266;
+  font-weight: 600;
+}
+
+.feature-item.trajectory-module .user-id-section .sub-section h3 {
+  font-size: 18px;
+  color: #303133;
+}
+
+.feature-item.trajectory-module .user-id-section .search-input {
+  font-size: 16px;
+  padding: 8px 12px;
+}
+
+/* 可达性「参数设置」内的四个子折叠：更紧凑 */
+.feature-item.accessibility-module .accessibility-sub-item {
+  border-color: #edf2f7;
+}
+
+.feature-item.accessibility-module .accessibility-sub-item + .accessibility-sub-item {
+  margin-top: 6px;
+}
+
+.feature-item.accessibility-module .accessibility-sub-item .feature-header {
+  padding: 6px 10px;
+  font-size: 15px;
+  font-weight: 400;
+  color: #111;
+  background-color: #fff;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.feature-item.accessibility-module .accessibility-sub-item .feature-body {
+  padding: 8px 10px;
+  max-height: none;
+}
+
+.feature-item.accessibility-module .accessibility-sub-item.active .feature-header {
+  border-bottom: 1px solid #edf2f7;
+}
+
+.feature-item.accessibility-module .accessibility-sub-item .accessibility-sub-body-top {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 6px 0;
+}
+
+.feature-item.accessibility-module .accessibility-sub-item .accessibility-sub-body-right {
+  font-size: 15px;
+  font-weight: 400;
+  color: #111;
+  opacity: 0.85;
+}
+
+/* 基于位置/基于个人折叠框：中等大小 */
+.feature-item.accessibility-module .accessibility-mid-item {
+  border-color: #d0d7de;
+  margin-bottom: 8px;
+}
+
+.feature-item.accessibility-module .accessibility-mid-item .feature-header {
+  padding: 8px 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #2c3e50;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e5e7eb;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+}
+
+.feature-item.accessibility-module .accessibility-mid-item.active .feature-header {
+  background-color: #e8f0fe;
+  color: #1a73e8;
+  border-bottom: 1px solid #d0d7de;
+}
+
+.feature-item.accessibility-module .accessibility-mid-item .feature-body {
+  padding: 10px 12px;
+  max-height: 500px;
+}
+
+.feature-item.accessibility-module .accessibility-mid-item .feature-body h2 {
+  margin-top: 8px;
+  margin-bottom: 6px;
+}
+
+.feature-item.accessibility-module .accessibility-mid-item .sub-section {
+  margin-bottom: 8px;
+}
+
+.feature-item.accessibility-module .accessibility-mid-item .sub-section h2 {
+  margin-top: 6px;
+  margin-bottom: 4px;
+}
+
+select {
+  width: 100%;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  background-color: white;
+  font-size: 15px;
+}
+
+select:focus {
+  outline: none;
+  border-color: #80bdff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+  }
+
+  .control-panel {
+    flex: 0 0 auto;
+    border-right: none;
+    border-bottom: 1px solid #ddd;
+  }
+}
+
+/* 可达性计算按钮样式 */
+.calculate-btn {
+  width: 100%;
+  padding: 10px 16px;
+  margin-top: 12px;
+  margin-bottom: 10px;
+  background: #409eff;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.calculate-btn:hover:not(:disabled) {
+  background: #66b1ff;
+}
+
+.calculate-btn:disabled {
+  background: #a0cfff;
+  cursor: not-allowed;
+}
+
+/* 清除按钮样式 */
+.clear-btn {
+  width: 100%;
+  padding: 10px;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.clear-btn:hover {
+  background-color: #c82333;
+}
+
+.resolution-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.resolution-control input[type="number"] {
+  width: 120px;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+.resolution-hint {
+  font-size: 15px;
+  color: #666;
+}
+
+/* 计算消息样式 */
+.calculation-message {
+  margin-top: 10px;
+  padding: 10px;
+  background-color: #e9ecef;
+  border-radius: 4px;
+  font-size: 15px;
+  color: #495057;
+}
+
+/* 进度条容器样式 */
+.progress-container {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+/* 进度条背景样式 */
+.progress-bar {
+  width: 100%;
+  height: 20px;
+  background-color: #e9ecef;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* 进度条填充样式 */
+.progress-fill {
+  height: 100%;
+  background-color: #007bff;
+  transition: width 0.3s ease;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* 进度信息样式 */
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  font-size: 15px;
+  color: #6c757d;
+}
+
+/* 进度百分比样式 */
+.progress-percentage {
+  font-weight: 600;
+  color: #495057;
+}
+
+/* 计算进度覆盖层样式 */
+.calculation-progress-overlay {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  padding: 20px;
+  min-width: 320px;
+}
+
+.progress-container {
+  text-align: center;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: #303133;
+}
+
+.progress-header .progress-percentage {
+  font-size: 16px;
+  color: #409eff;
+}
+
+.progress-bar {
+  height: 8px;
+  background: #e4e7ed;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #409eff, #66b1ff);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.progress-status {
+  font-size: 15px;
+  color: #606266;
+  margin-bottom: 5px;
+}
+
+.progress-message {
+  font-size: 15px;
+  color: #909399;
+}
+
+/* 进度状态样式 */
+.progress-status {
+  font-style: italic;
+}
+
+/* 统计信息样式 */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px;
+  background-color: white;
+  border-radius: 4px;
+  border: 1px solid #e9ecef;
+}
+
+.stat-label {
+  font-weight: 500;
+  color: #495057;
+}
+
+.stat-value {
+  color: #007bff;
+  font-weight: 600;
+}
+
+.last-calculated {
+  font-size: 15px;
+  color: #6c757d;
+  text-align: right;
+}
+
+/* Leaflet地图样式调整 */
+:deep(.leaflet-container) {
+  font-family: Arial, sans-serif;
+  border-radius: 8px;
+}
+
+:deep(.leaflet-control-scale) {
+  margin-bottom: 20px;
+  margin-left: 20px;
+}
+
+/* 自定义图例样式 */
+:deep(.accessibility-legend) {
+  background: white;
+  padding: 10px;
+  border-radius: 5px;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+  line-height: 1.4;
+  max-width: 200px;
+}
+
+:deep(.legend-title) {
+  font-weight: bold;
+  margin-bottom: 8px;
+  text-align: center;
+  font-size: 18px;
+  color: #333;
+}
+
+:deep(.legend-scale) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+:deep(.legend-item) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:deep(.legend-color) {
+  width: 20px;
+  height: 15px;
+  border: 1px solid #999;
+  border-radius: 2px;
+}
+
+:deep(.legend-label) {
+  font-size: 16px;
+  color: #555;
+}
+
+/* 碳预算控制面板样式 */
+.poi-controls {
+  margin-top: 15px;
+  padding: 15px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.poi-controls h4 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #2c3e50;
+  font-size: 16px;
+}
+
+.control-row {
+  margin-bottom: 10px;
+}
+
+.control-row label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: #495057;
+  cursor: pointer;
+}
+
+.control-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.poi-toggle-btn {
+  width: 100%;
+  padding: 10px 16px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 123, 255, 0.2);
+}
+
+.poi-toggle-btn:hover {
+  background-color: #0056b3;
+  box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.poi-toggle-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 123, 255, 0.2);
+}
+
+.poi-toggle-btn.active {
+  background-color: #28a745;
+  box-shadow: 0 2px 4px rgba(40, 167, 69, 0.2);
+}
+
+.poi-toggle-btn.active:hover {
+  background-color: #218838;
+  box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+}
+
+.poi-info {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e9ecef;
+}
+
+/* 热力图浮层控制面板 - 绝对定位浮于地图之上，底部居中（可达性 / 公平性 / 碳预算等） */
+.heatmap-overlay-controls,
+.carbon-budget-controls {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1002;
+  margin-top: 0;
+  padding: 10px 16px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  min-width: 280px;
+  user-select: none;
+}
+
+.heatmap-overlay-controls.is-repositioned,
+.carbon-budget-controls.is-repositioned {
+  transform: none;
+}
+
+.heatmap-overlay-controls.is-dragging,
+.carbon-budget-controls.is-dragging {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+  opacity: 0.96;
+}
+
+.heatmap-overlay-controls h4,
+.carbon-budget-controls h4,
+.heatmap-overlay-drag-handle {
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: #2c3e50;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.heatmap-overlay-drag-handle {
+  cursor: grab;
+  padding: 4px 8px;
+  margin: -4px -8px 8px;
+  border-radius: 4px;
+  touch-action: none;
+}
+
+.heatmap-overlay-drag-handle:hover {
+  background-color: #f0f2f5;
+}
+
+.heatmap-overlay-controls.is-dragging .heatmap-overlay-drag-handle {
+  cursor: grabbing;
+  background-color: #e8eaed;
+}
+
+.heatmap-overlay-controls .map-mode-selector,
+.carbon-budget-controls .map-mode-selector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 8px;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+}
+
+.heatmap-overlay-controls .map-mode-selector label,
+.carbon-budget-controls .map-mode-selector label {
+  font-weight: 500;
+  color: #495057;
+  font-size: 15px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.heatmap-overlay-controls .mode-buttons,
+.carbon-budget-controls .mode-buttons {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.heatmap-overlay-controls .mode-btn,
+.carbon-budget-controls .mode-btn {
+  padding: 5px 10px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  background-color: white;
+  color: #495057;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.heatmap-overlay-controls .mode-btn:hover,
+.carbon-budget-controls .mode-btn:hover {
+  background-color: #e9ecef;
+  border-color: #adb5bd;
+}
+
+.heatmap-overlay-controls .mode-btn.active,
+.carbon-budget-controls .mode-btn.active {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.heatmap-overlay-controls .view-availability-note {
+  margin-top: 6px;
+  font-size: 15px;
+  color: #e6a23c;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.heatmap-overlay-controls .opacity-control {
+  margin-top: 0;
+}
+
+.heatmap-overlay-controls .heatmap-export-row {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.heatmap-overlay-controls .heatmap-export-btn {
+  min-width: 96px;
+  padding: 6px 18px;
+  border: 1px solid #409eff;
+  border-radius: 4px;
+  background-color: #409eff;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.heatmap-overlay-controls .heatmap-export-btn:hover:not(:disabled) {
+  background-color: #337ecc;
+  border-color: #337ecc;
+}
+
+.heatmap-overlay-controls .heatmap-export-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.heatmap-overlay-controls .heatmap-export-menu {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  min-width: 180px;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid #e4e7ed;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.heatmap-overlay-controls .heatmap-export-menu button {
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 8px 12px;
+  font-size: 15px;
+  color: #303133;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.heatmap-overlay-controls .heatmap-export-menu button:hover {
+  background: #f5f7fa;
+  color: #409eff;
+}
+
+/* 人口栅格统计面板样式 */
+.population-stats {
+  margin-top: 15px;
+  padding: 12px;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  border: 1px solid #dee2e6;
+}
+
+.population-stats .stats-title {
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 10px;
+  font-size: 15px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.population-stats .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.population-stats .stat-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 8px;
+  background-color: white;
+  border-radius: 4px;
+  border: 1px solid #e9ecef;
+  font-size: 15px;
+}
+
+.population-stats .stat-label {
+  font-weight: 500;
+  color: #495057;
+}
+
+.population-stats .stat-value {
+  color: #ff9933;
+  font-weight: 600;
+}
+
+.population-stats .density-distribution {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.population-stats .density-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 8px;
+  background-color: white;
+  border-radius: 4px;
+  border: 1px solid #e9ecef;
+  font-size: 15px;
+}
+
+.population-stats .density-label {
+  color: #495057;
+}
+
+.population-stats .density-value {
+  color: #ff6600;
+  font-weight: 600;
+}
+
+.population-layer-controls {
+  margin-top: 15px;
+  padding: 15px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.population-layer-controls h4 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #2c3e50;
+  font-size: 16px;
+}
+
+/* 搜索功能样式 */
+.search-block {
+  margin-top: 8px;
+  margin-bottom: 10px;
+}
+
+.search-row {
+  display: flex;
+  gap: 8px;
+}
+
+.search-input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid #cfd6dd;
+  border-radius: 4px;
+  font-size: 15px;
+}
+
+.search-results {
+  margin-top: 8px;
+  max-height: 180px;
+  overflow-y: auto;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 6px;
+  background: #fafafa;
+}
+
+.search-results-title {
+  font-size: 15px;
+  color: #666;
+  margin-bottom: 6px;
+}
+
+.search-result-item {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  text-align: left;
+  border: none;
+  background: #fff;
+  border-radius: 4px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-bottom: 4px;
+}
+
+.search-result-item:hover {
+  background: #e8f4fd;
+}
+
+.search-btn {
+  padding: 6px 12px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.search-btn:hover:not(:disabled) {
+  background: #0056b3;
+}
+
+.search-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.search-error {
+  font-size: 15px;
+  color: #dc3545;
+  margin-top: 4px;
+}
+
+/* 个人可达性出行时间输入框 */
+.travel-time-input {
+  margin: 15px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.travel-time-input h3 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  color: #606266;
+}
+
+.travel-time-input .travel-time-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.travel-time-input input[type="number"] {
+  flex: 1;
+  min-width: 180px;
+  padding: 6px 10px;
+  font-size: 15px;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  color: #303133;
+}
+
+.travel-time-input input[type="number"]:focus {
+  outline: none;
+  border-color: #409eff;
+}
+
+.travel-time-input .travel-time-unit {
+  font-size: 15px;
+  color: #606266;
+  flex-shrink: 0;
+}
+
+/* 分钟生活圈：输入框在前，标签与输入框同一行 */
+.travel-time-input-horizontal {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.travel-time-input-horizontal input[type="number"] {
+  flex: 0 0 auto;
+  width: 120px;
+  padding: 6px 10px;
+  font-size: 15px;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  color: #303133;
+}
+
+.travel-time-input-horizontal input[type="number"]:focus {
+  outline: none;
+  border-color: #409eff;
+}
+
+.travel-time-input-horizontal .travel-time-label {
+  margin: 0;
+  font-size: 16px;
+  color: #606266;
+  flex-shrink: 0;
+}
+
+/* 可折叠区域样式 */
+.collapsible-section {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  margin: 15px 0;
+  overflow: hidden;
+}
+
+.collapsible-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #f8f9fa;
+  cursor: pointer;
+  user-select: none;
+  font-size: 15px;
+  color: #333;
+}
+
+.collapsible-header:hover {
+  background: #e9ecef;
+}
+
+.collapse-icon {
+  font-size: 15px;
+  color: #666;
+}
+
+.collapsible-content {
+  padding: 0;
+}
+
+/* 活动出行「个人活动出行」：与「碳预算分析」子模块同尺寸（仅 trajectory-module） */
+.feature-item.trajectory-module .collapsible-section {
+  margin-top: 16px;
+  margin-bottom: 0;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.feature-item.trajectory-module .collapsible-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  background-color: #f8f9fa;
+  border-radius: 0;
+  cursor: pointer;
+  font-size: 18px;
+  color: #495057;
+  transition: background-color 0.2s;
+}
+
+.feature-item.trajectory-module .collapsible-header:hover {
+  background-color: #e9ecef;
+}
+
+.feature-item.trajectory-module .collapsible-header h2 {
+  margin: 0;
+  font-size: 18px;
+  color: #495057;
+}
+
+.feature-item.trajectory-module .collapse-icon {
+  font-size: 15px;
+  color: #6c757d;
+}
+
+.feature-item.trajectory-module .collapsible-content {
+  padding: 15px;
+  background-color: #fff;
+  border: none;
+  border-top: 1px solid #dee2e6;
+  border-radius: 0;
+}
+
+/* 雷达图容器 */
+.radar-chart-container {
+  margin: 15px 0;
+  text-align: center;
+}
+
+.radar-chart-container h4 {
+  font-size: 15px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.radar-chart-container canvas {
+  background: #fafafa;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+/* 各维度得分详情 */
+.accessibility-details {
+  margin: 15px 0;
+}
+
+.accessibility-details h4 {
+  font-size: 15px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+
+.detail-label {
+  font-size: 15px;
+  color: #666;
+  min-width: 70px;
+}
+
+.detail-bar-container {
+  flex: 1;
+  height: 8px;
+  background: #e8e8e8;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.detail-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #409eff, #67c23a);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.detail-value {
+  font-size: 15px;
+  color: #409eff;
+  min-width: 45px;
+  text-align: right;
+}
+
+/* 综合得分高亮 */
+.personal-results .result-item.highlight {
+  background: linear-gradient(135deg, #f0f9ff, #e8f4fd);
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.personal-results .result-item.highlight .score-value {
+  font-size: 20px;
+  color: #409eff;
+  font-weight: bold;
+}
+
+/* 子模块内标题：字号统一 +2px */
+.feature-item .feature-body {
+  .collapsible-header h2 {
+    font-size: 16px;
+  }
+
+  .sub-section h3,
+  .commute-mode-section h3,
+  .location-poi-picker h3,
+  .location-selection-section h3,
+  .travel-time-input > h3,
+  .travel-time-input-horizontal .travel-time-label,
+  .module-section h2,
+  .module-section h3,
+  .personal-activity-header,
+  .input-group > label,
+  .preference-header h3 {
+    font-size: 16px;
+  }
+
+  .carbon-budget-results h3 {
+    font-size: 20px;
+  }
+}
+
+/* 全模块统一计算进度条 */
+.analysis-progress {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: #f5f7fa;
+  border-radius: 6px;
+}
+
+.analysis-progress-bar {
+  width: 100%;
+  height: 8px;
+  background: #e4e7ed;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.analysis-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #409eff, #66b1ff);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.analysis-progress-fill.is-indeterminate {
+  width: 42% !important;
+  animation: analysis-progress-indeterminate 1.4s ease-in-out infinite;
+}
+
+@keyframes analysis-progress-indeterminate {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+.analysis-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.analysis-progress-percent {
+  flex-shrink: 0;
+  font-weight: 600;
+  color: #409eff;
+}
+
+.analysis-progress-status {
+  color: #909399;
+  text-align: right;
+  word-break: break-word;
+}
+
+/* ======== 天地图搜索定位控件 ======== */
+.tdt-search-container {
+  width: 280px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  overflow: hidden;
+  font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+}
+
+.tdt-search-wrapper {
+  display: flex;
+  align-items: center;
+  padding: 6px 10px;
+  gap: 6px;
+  border-bottom: 1px solid #eee;
+}
+
+.tdt-search-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+.tdt-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  color: #333;
+  background: transparent;
+  min-width: 0;
+}
+
+.tdt-search-input::placeholder {
+  color: #bbb;
+  font-size: 15px;
+}
+
+.tdt-search-results {
+  max-height: 240px;
+  overflow-y: auto;
+  background: #fff;
+}
+
+.tdt-search-empty {
+  padding: 14px 12px;
+  text-align: center;
+  font-size: 15px;
+  color: #999;
+}
+
+.tdt-search-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #f5f5f5;
+  transition: background 0.15s;
+}
+
+.tdt-search-item:hover,
+.tdt-search-item.active {
+  background: #e8f4fd;
+}
+
+.tdt-search-item:last-child {
+  border-bottom: none;
+}
+
+.tdt-search-item-icon {
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.tdt-search-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tdt-search-item-name {
+  font-size: 15px;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tdt-search-item-source {
+  font-size: 15px;
+  color: #999;
+}
+
+/* 搜索定位标记样式 */
+.tdt-search-marker-icon {
+  background: transparent !important;
+  border: none !important;
+}
